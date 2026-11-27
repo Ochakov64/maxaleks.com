@@ -105,11 +105,11 @@
     <li>Real-time voice authentication that distinguishes a known caller from a scammer using a cloned voice</li>
     <li>Built a 165,576-clip dataset (93,974 real, 71,602 AI-cloned) and published it on Hugging Face</li>
     <li>Fine-tuned an ECAPA-TDNN speaker encoder as a real/fake voice detector: 87.3% validation accuracy</li>
-    <li>Asphalon: a Matrix-based messenger for iOS (React Native) and the web, with WebRTC calls, on-device deepfake warnings during calls, federated learning, and an in-app VPN browser over SOCKS5</li>
-    <li>Open-sourced the full app with a step-by-step self-hosting guide</li>
+    <li>Asphalon: a Matrix-based messenger for iOS (React Native) and the web, with WebRTC calls, deepfake warnings during calls, and an in-app VPN browser over SOCKS5</li>
+    <li>Open-sourced the messenger and VPN browser with a step-by-step self-hosting guide</li>
   </ul>
   <div class="links mono">
-    <a href="https://github.com/Ochakov64/asphalon">Code + guide</a>
+    <a href="https://github.com/Ochakov64/asphalon">Messenger code + guide</a>
     <a href="https://huggingface.co/datasets/Ochakov64/asphalon-deepfake-audio">Dataset</a>
   </div>
 </article>
@@ -163,8 +163,10 @@
     <li>Server-side FedAvg aggregation kernel for the AMD Alveo U280, built with Vitis HLS and XRT and run on the Open Cloud Testbed</li>
     <li>Two kernels: tiled accumulation with 512-bit vector ports, and a streaming dataflow variant</li>
     <li>Benchmarked against single-thread and OpenMP CPU baselines on the same machine, using real fine-tuned ALBERT, DistilBERT, BERT and RoBERTa checkpoints as clients</li>
+    <li>Result: the optimized kernel aggregates at 5.6 GiB/s, while one CPU core reaches 9.2 GiB/s and 64 cores reach 53.1 GiB/s. FedAvg performs a single floating-point add for every 4 bytes read, so it is memory-bound behind the 11 GiB/s PCIe link</li>
   </ul>
   <div class="links mono">
+    <a href="fpga-report.pdf">Report (PDF)</a>
     <a href="https://github.com/Ochakov64/FL_FPGA">Code</a>
   </div>
 </article>
