@@ -100,18 +100,29 @@
 <h2>Projects</h2>
 
 <article>
-  <div class="head"><h3>Asphalon: AI Deepfake Impersonation Detection</h3><span class="when mono">01/2025 – 06/2026</span></div>
+  <div class="head"><h3>Asphalon: Matrix-Based Messenger</h3><span class="when mono">01/2025 – 06/2026</span></div>
+  <ul class="points">
+    <li>Messenger for iOS (React Native) and the web, built on the Matrix protocol, with WebRTC calls</li>
+    <li>In-app VPN browser on iOS that sends its web traffic through a SOCKS5 proxy</li>
+    <li>Self-hosted server: Synapse with PostgreSQL, Caddy for automatic HTTPS, and coturn for calls, run with Docker Compose</li>
+    <li>Open-sourced the messenger and VPN browser with a step-by-step self-hosting guide</li>
+  </ul>
+  <div class="links mono">
+    <a href="https://github.com/Ochakov64/asphalon">Code + self-hosting guide</a>
+  </div>
+</article>
+
+<article>
+  <div class="head"><h3>AI Deepfake Voice Detection</h3><span class="when mono">01/2025 – 06/2026</span></div>
   <ul class="points">
     <li>Real-time voice authentication that distinguishes a known caller from a scammer using a cloned voice</li>
     <li>Built a 165,576-clip dataset (93,974 real, 71,602 AI-cloned) and published it on Hugging Face</li>
     <li>Fine-tuned an ECAPA-TDNN speaker encoder as a real/fake voice detector: 87.3% validation accuracy</li>
-    <li>Asphalon: a Matrix-based messenger for iOS (React Native) and the web, with WebRTC calls, deepfake warnings during calls, and an in-app VPN browser over SOCKS5</li>
-    <li>Open-sourced the messenger and VPN browser with a step-by-step self-hosting guide</li>
+    <li>Live demo on Hugging Face Spaces: upload or record a voice clip to check it</li>
   </ul>
   <div class="links mono">
-    <a href="https://github.com/Ochakov64/asphalon">Messenger code + guide</a>
-    <a href="https://huggingface.co/datasets/Ochakov64/asphalon-deepfake-audio">Dataset</a>
     <a href="https://huggingface.co/spaces/Ochakov64/Asphalon_web">Live demo</a>
+    <a href="https://huggingface.co/datasets/Ochakov64/asphalon-deepfake-audio">Dataset</a>
   </div>
 </article>
 
