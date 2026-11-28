@@ -41,6 +41,7 @@
   h3 { font-size: 17px; font-weight: 600; margin: 0; }
   .when { color: var(--muted); white-space: nowrap; }
   .sub { color: var(--muted); margin: 2px 0 8px; }
+  .desc { margin: 8px 0 0; }
   ul.points { margin: 8px 0 0; padding-left: 18px; }
   ul.points li { margin: 4px 0; }
   .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
@@ -78,7 +79,7 @@
   <div class="head"><h3>ArchLab, UMass Amherst</h3><span class="when mono">11/2026 – Present</span></div>
   <p class="sub">Undergraduate Researcher · Amherst, MA</p>
   <ul class="points">
-    <li>Implementing a hardware accelerator for fully homomorphic encryption (computing on encrypted data) on an AMD Alveo V80 FPGA</li>
+    <li>Implementing a hardware accelerator for fully homomorphic encryption on an AMD Alveo V80 FPGA</li>
   </ul>
 </article>
 
@@ -88,7 +89,6 @@
   <ul class="points">
     <li>Designed and shipped a production AI semantic matching system for a two-sided contractor marketplace using Go microservices and PostgreSQL with pgvector</li>
     <li>Embedded job posts and worker profiles with a Qwen3 model, ranking fit via cosine similarity to surface compatibility for applicants and employers</li>
-    <li>Engineered a trust score from work history, employer ratings, and project severity that combines with the match score to standardize contractor pricing across the platform</li>
     <li>Advanced the platform from MVP to production-grade release</li>
     <li>Presented the AI matching feature to the executive team of the first enterprise customer as part of the sales pitch, then iterated the feature to fit their workflow, contributing to onboarding the platform's first enterprise customer</li>
   </ul>
@@ -137,14 +137,13 @@
 <article>
   <div class="head"><h3>Federated Learning for Privacy-Preserving Medical Imaging</h3><span class="when mono">09/2025 – 07/2026</span></div>
   <ul class="points">
-    <li>First-authored a workshop paper (under review) comparing 6 federated learning strategies for skin-lesion classification on HAM10000, built on Flower (flwr) with a 3-client/1-server gRPC setup (Prof. Taqi Raza)</li>
+    <li>Selected as the best project in a class of 200 students (Prof. Taqi Raza): compared 6 federated learning strategies for skin-lesion classification on HAM10000, built on Flower (flwr) with a 3-client/1-server gRPC setup</li>
     <li>Showed federating a small head on a frozen self-supervised encoder wins on both accuracy and cost: 81.3% accuracy, 0.64 macro-F1 at ~35 KB/round vs. 434 KB for full-weight training</li>
     <li>Ran label-flipping (0–100%) and gradient-inversion (DLG) attacks; full-weight FedAvg reconstructed patient images at ~22 dB PSNR, while frozen-head models leaked only non-invertible embeddings</li>
     <li>Constructed a leakage-safe, lesion-grouped train/test split that fixed a bug inflating reported accuracy from a true 77% to a spurious 97%</li>
   </ul>
   <div class="links mono">
     <a href="https://github.com/Ochakov64/federated-medical-imaging">Code + results</a>
-    <a href="https://github.com/Ochakov64/FedSyn-Learning">FedSyn-Learning (earlier snapshot)</a>
   </div>
 </article>
 
@@ -158,12 +157,14 @@
 </article>
 
 <article>
-  <div class="head"><h3>Senior Design: Drone-Based RF Coverage Mapper</h3><span class="when mono">09/2026 – Present</span></div>
+  <div class="head"><h3>Senior Design: RF Coverage Mapper</h3><span class="when mono">09/2026 – Present</span></div>
   <p class="sub">AI/Software Lead</p>
+  <p class="desc">Predicts radio signal strength across an outdoor campus site from ordinary phone video. AI maps the obstacles (trees, buildings, water), and a physics model turns that map into a coverage heatmap for any transmitter location.</p>
   <ul class="points">
-    <li>Drone-based system that turns sparse in-flight RF measurements into dense, confidence-aware coverage heatmaps by composing DINOv3 with V-JEPA 2</li>
-    <li>Pipeline: drone → cached DINOv3 features → V-JEPA training → RF-head fine-tuning → 3-tier confidence inference, using physics inputs (altitude, distance, bearing) instead of lat/lon</li>
-    <li>FastAPI server for heatmap generation, multi-transmitter coverage, and counterfactual scene editing</li>
+    <li>Built the team's iPhone recording app (Swift, TestFlight), which records 4K video with GPS, compass and tilt for every frame and uploads it automatically to a shared Google Drive</li>
+    <li>Designed the AI pipeline that turns ~80 min of walking video into an obstacle map of a 200 × 200 m site, using Meta's V-JEPA 2 video model and depth estimation</li>
+    <li>Trained models from scratch to fill in unseen parts of the map, including a predictor that cut error by 20% compared with copying the nearest measured spot</li>
+    <li>Built an interactive heatmap that shows signal strength for any transmitter position you click on the map</li>
   </ul>
 </article>
 
