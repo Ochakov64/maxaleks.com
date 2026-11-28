@@ -33,8 +33,8 @@
   .contact li { margin: 2px 0; }
   .contact span { color: var(--muted); }
   .contact a { overflow-wrap: anywhere; }
-  .nav { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 36px; }
-  .btn { font-size: 22px; font-weight: 600; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 36px; }
+  .btn { font-size: 32px; font-weight: 600; letter-spacing: -0.01em; }
   .btn.back { font-size: 15px; }
   .btn.back + h2 { margin-top: 32px; }
   /* ponytail: hash + :target views, no JS; browsers without :has() show everything stacked */
@@ -64,6 +64,7 @@
   @media (max-width: 560px) {
     main { padding-top: 48px; }
     h1 { font-size: 34px; }
+    .btn { font-size: 28px; }
     dl { grid-template-columns: 1fr; gap: 2px; }
     dd { margin-bottom: 10px; }
   }
