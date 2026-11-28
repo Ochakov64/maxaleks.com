@@ -44,6 +44,7 @@
   .desc { margin: 8px 0 0; }
   ul.points { margin: 8px 0 0; padding-left: 18px; }
   ul.points li { margin: 4px 0; }
+  ul.points ul { margin: 4px 0 0; padding-left: 18px; }
   .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
   dl { margin: 12px 0 0; display: grid; grid-template-columns: 170px 1fr; gap: 8px 16px; }
   dt { color: var(--muted); }
@@ -150,9 +151,15 @@
 <article>
   <div class="head"><h3>Personal Cooking Assistant: On-Device Multimodal AI</h3><span class="when mono">09/2026 – Present</span></div>
   <ul class="points">
-    <li>Multimodal edge-AI pipeline (speech-to-text, a quantized reasoning LLM, a vision-language model, and text-to-speech) running entirely on a Rubik Pi 3 (Qualcomm QCS6490) as a voice- and vision-guided cooking assistant</li>
-    <li>Applied INT8 and INT4 quantization to fit multiple ML models within the device's memory budget</li>
-    <li>Tuned KV cache strategies and profiled latency bottlenecks across the full pipeline</li>
+    <li>Built a fully offline cooking assistant on a Rubik Pi 3 (Qualcomm QCS6490, 8 GB RAM). It runs Parakeet speech-to-text, a Qwen3-4B reasoning LLM, the SmolVLM2 vision-language model and Piper text-to-speech</li>
+    <li>Quantized Qwen3-4B to INT4 (llama.cpp) and Parakeet to INT8 (ONNX Runtime) on the device:
+      <ul>
+        <li>The LLM shrank 3.5× (8.05 → 2.27 GB) to fit within the 7.1 GB of usable RAM</li>
+        <li>It generated 1.9× faster than at INT8, and answers started 4.0 s after the user stopped speaking, vs 7.9 s at INT8</li>
+        <li>Speech-to-text ran 2.8× faster on 2.3× less memory, with identical transcripts</li>
+      </ul>
+    </li>
+    <li>Pre-filled the LLM's KV cache with the system prompt while the recipe is read aloud, cutting time to first token from ~10 s to ~2 s. Added a command path that skips the LLM and responds in 0.3 s</li>
   </ul>
 </article>
 
