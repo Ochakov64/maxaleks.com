@@ -33,13 +33,9 @@
   .contact li { margin: 2px 0; }
   .contact span { color: var(--muted); }
   .contact a { overflow-wrap: anywhere; }
-  .nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 40px; }
-  .btn {
-    display: block; background: var(--accent); color: var(--bg); border-radius: 8px;
-    padding: 22px 16px; font-size: 18px; font-weight: 600; text-align: center;
-  }
-  .btn:hover { text-decoration: none; opacity: 0.9; }
-  .btn.back { display: inline-block; padding: 8px 16px; font-size: 15px; }
+  .nav { display: flex; flex-wrap: wrap; gap: 8px 32px; margin-top: 36px; }
+  .btn { font-size: 22px; font-weight: 600; }
+  .btn.back { font-size: 15px; }
   .btn.back + h2 { margin-top: 32px; }
   /* ponytail: hash + :target views, no JS; browsers without :has() show everything stacked */
   .page { display: none; scroll-margin-top: 96px; }
@@ -68,7 +64,6 @@
   @media (max-width: 560px) {
     main { padding-top: 48px; }
     h1 { font-size: 34px; }
-    .nav { grid-template-columns: 1fr; }
     dl { grid-template-columns: 1fr; gap: 2px; }
     dd { margin-bottom: 10px; }
   }
